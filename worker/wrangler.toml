@@ -3,17 +3,15 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-# 改成你的網站來源：只寫到網域，結尾不要加斜線或專案名稱
-ALLOWED_ORIGINS = "https://YOUR-GITHUB-NAME.github.io"
+ALLOWED_ORIGINS = "https://kchenweic.github.io"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "mazu-temple-map"
-# 執行 npx wrangler d1 create mazu-temple-map 後，把它顯示的 database_id 貼在這裡
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "edc8d906-44e1-49c2-a02b-fc56d5059174"
 
 [triggers]
-crons = ["17 17 * * *"] # 台灣時間每天凌晨 1:17 清掉前一天的代碼
+crons = ["17 17 * * *"]
 
 [observability]
-enabled = false # 不留請求紀錄，避免記下訪客資訊
+enabled = false
