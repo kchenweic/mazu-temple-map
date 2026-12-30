@@ -179,3 +179,9 @@ h1{letter-spacing:.04em}
 #fane dt{font-size:13px}#fane dd{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
 aside.low #fane{visibility:hidden}
 @media(prefers-reduced-motion:reduce){#joss[aria-pressed=true] .smoke path{opacity:.6;stroke-dasharray:none}}
+/* 手機：往下滑不觸發瀏覽器的下拉重新整理或 App 的下拉關閉 */
+html,body{overscroll-behavior:none}
+#mode,#ctl,#grip,#fane{touch-action:none}
+#time{touch-action:pan-x}
+#body,#hits{overscroll-behavior:contain}
+@media(max-width:640px){html,body{position:fixed;inset:0;width:100%;overflow:hidden}}

@@ -366,3 +366,12 @@ Promise.all(['map.json','temples.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw 
   const ro=new ResizeObserver(()=>{setSheet(stop);fitBase();cache.clear();if(first||!sel.c){const W=svg.clientWidth,H=svg.clientHeight-(phone()?peek():0);v={k:base,x:W/2-base*(ALL[0]+ALL[2])/2,y:H/2-base*(ALL[1]+ALL[3])/2}}draw();if(first){first=false;route()}});ro.observe(svg);
 }).catch(e=>{body.textContent='地圖資料載入失敗，請重新整理頁面。'+(e.message||'')});
 }
+
+// 手機：只有清單自己還能捲動時才放行，其他往下拉的動作都擋掉，避免頁面被重新整理或被 App 關閉
+{let y0=0,x0=0;
+addEventListener('touchstart',e=>{y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchmove',e=>{
+  if(!e.cancelable||e.target.closest('input,select'))return;
+  const t=e.touches[0],dy=t.clientY-y0,dx=t.clientX-x0,box=e.target.closest('#hits,#body');
+  if(box&&e.touches.length===1&&box.scrollHeight>box.clientHeight+1&&!(dy>0&&dy>Math.abs(dx)&&box.scrollTop<=0))return;
+  e.preventDefault()},{passive:false})}
