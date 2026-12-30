@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>全台媽祖廟地圖</title>
+<meta name="description" content="全台一千多座媽祖廟的互動古輿圖：可搜尋廟名、看鄉鎮密度與創建年代，拉近可看街道與路名。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Serif+TC:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head><body>
+
+<main id="map">
+<svg id="svg" role="group" aria-label="台灣鄉鎮市區地圖">
+<defs><pattern id="wave" width="48" height="24" patternUnits="userSpaceOnUse"><g fill="#e9dab2" stroke="#3f7d8a" stroke-opacity=".34" stroke-width=".9"><g id="w1"><circle cx="24" cy="12" r="24"/><circle cx="24" cy="12" r="18.5"/><circle cx="24" cy="12" r="13"/><circle cx="24" cy="12" r="7.5"/></g><use href="#w1" x="-24" y="12"/><use href="#w1" x="24" y="12"/><use href="#w1" y="24"/><use href="#w1" x="-24" y="36"/><use href="#w1" x="24" y="36"/></g></pattern>
+<linearGradient id="pk" x2="0" y2="1"><stop stop-color="#275c78"/><stop offset=".45" stop-color="#4f8d84"/><stop offset=".8" stop-color="#a5b27e" stop-opacity=".85"/><stop offset="1" stop-color="#d9bf83" stop-opacity="0"/></linearGradient>
+<linearGradient id="sh" x2="0" y2="1"><stop stop-color="#133b55" stop-opacity=".75"/><stop offset=".85" stop-color="#1f5a5c" stop-opacity="0"/></linearGradient>
+<radialGradient id="vg" r=".75"><stop offset=".6" stop-color="#6b4a1a" stop-opacity="0"/><stop offset="1" stop-color="#6b4a1a" stop-opacity=".26"/></radialGradient></defs>
+<rect width="100%" height="100%" fill="url(#wave)"/><rect width="100%" height="100%" fill="url(#vg)" pointer-events="none"/>
+<g id="world"><g id="sea" pointer-events="none"></g><g id="land"></g><g id="hills" pointer-events="none"></g><g id="water" transform="scale(.01)"></g><g id="roads"></g><g id="rail" transform="scale(.01)"></g><g id="marks"></g><g id="labels"></g></g></svg>
+<div id="key" hidden></div>
+<div id="time" hidden><div class="top"><output id="yo">2026</output><span id="yn"></span><button id="play">播放</button></div><div id="hist" aria-hidden="true"></div><input id="yr" type="range" min="1600" max="2026" step="1" value="2026" aria-label="年代"><div id="eras"><span style="flex:84">明鄭前<br>1600</span><span style="flex:211">清治<br>1684</span><span style="flex:50">日治<br>1895</span><span style="flex:81">戰後<br>1945</span></div></div>
+<div id="mode"><button id="mA" aria-pressed="true">位置</button><button id="mB" aria-pressed="false">密度</button><button id="mC" aria-pressed="false">年代</button></div>
+<div id="ctl"><div id="lay"><button class="t" id="rd" aria-pressed="true">道路</button><button class="t" id="wd" aria-pressed="true">水系</button><button class="t" id="ld" aria-pressed="true">鐵路</button></div>
+<div><button id="zi" aria-label="放大">+</button><button id="zo" aria-label="縮小">−</button><button class="t" id="zr">全島</button></div></div>
+<div id="tip"></div>
+</main>
+
+<aside>
+<header><button id="grip" aria-label="展開或收合資料面板"></button><h1>全台媽祖廟地圖</h1>
+<div id="line"><div id="find"><input id="q" type="search" autocomplete="off" placeholder="搜尋廟名、鄉鎮或縣市" aria-label="搜尋廟名、鄉鎮或縣市"><div id="hits" hidden></div></div><button id="fb" aria-expanded="false" aria-controls="filt">篩選</button></div>
+<div id="filt" hidden><label>縣市<select id="f0"><option value="">全部</option></select></label>
+<label>文化資產<select id="f1"><option value="">全部</option><option value="any">有古蹟身分</option><option>國定古蹟</option><option>市定古蹟</option><option>縣定古蹟</option></select></label>
+<label>創建年代<select id="f2"><option value="">全部</option><option value="0-1683">1683 年以前</option><option value="1684-1795">1684–1795 康雍乾</option><option value="1796-1894">1796–1894 嘉慶以後</option><option value="1895-1945">1895–1945 日治</option><option value="1946-2100">1946 年以後</option><option value="none">年代待考</option></select></label>
+<label>位置<select id="f3"><option value="">全部</option><option value="ok">已標出位置</option><option value="apx">查無準確位置</option><option value="m">僅有名冊座標</option></select></label>
+<label>資料來源<select id="f4"><option value="">全部</option><option value="reg">內政部名冊</option><option value="ext">名冊外補充</option><option value="wiki">有維基百科條目</option></select></label>
+<button id="fx">清除篩選</button></div></header>
+<section id="body" aria-live="polite">地圖載入中…</section>
+<section id="fane" hidden aria-label="上香與訪客人數">
+<button id="joss" aria-pressed="false"><svg viewBox="0 0 96 104" aria-hidden="true">
+<g class="smoke" fill="none" stroke="#8fa5a0" stroke-width="2.6" stroke-linecap="round"><path d="M36 34C28 26 42 20 35 10S38-2 34-8"/><path d="M48 28C57 20 41 14 49 4S46-6 50-14"/><path d="M60 34C52 25 67 20 60 11S65 0 61-7"/></g>
+<g stroke="#8a3a1c" stroke-width="2.4" stroke-linecap="round"><path d="M42 62L36 36M48 62V30M54 62L60 36"/></g>
+<g class="ember"><circle cx="36" cy="35" r="3"/><circle cx="48" cy="29" r="3"/><circle cx="60" cy="35" r="3"/></g>
+<path d="M20 60Q8 58 9 48Q10 43 15 46M76 60Q88 58 87 48Q86 43 81 46" fill="none" stroke="#a87418" stroke-width="5" stroke-linecap="round"/>
+<path d="M28 86L24 101H31L37 88ZM68 86L72 101H65L59 88ZM43 90V102H53V90Z" fill="#a87418"/>
+<path d="M17 60H79Q84 84 62 92H34Q12 84 17 60Z" fill="#d9a22e"/><path d="M48 60H79Q84 84 62 92H48Z" fill="#a87418" opacity=".45"/>
+<rect x="13" y="55" width="70" height="8" rx="3" fill="#eec15a"/><path d="M24 57.500H72" stroke="#fff0c0" stroke-width="1.600" stroke-linecap="round"/>
+<circle cx="48" cy="76" r="10.500" fill="#a8281e" stroke="#f3d9a4" stroke-width="1.500"/><text x="48" y="81" text-anchor="middle">媽</text></svg>
+<span><b id="jn" aria-live="polite">–</b> 炷香<small id="jt">為媽祖上一炷香</small></span></button>
+<dl><div><dt>今日訪客</dt><dd id="vd">–</dd></div><div><dt>累計訪客</dt><dd id="vt">–</dd></div></dl>
+</section>
+</aside>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="count.js"></script>
+</body></html>
